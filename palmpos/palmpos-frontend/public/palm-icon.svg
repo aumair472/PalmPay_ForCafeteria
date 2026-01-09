@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="palmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16a34a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="45" fill="url(#palmGrad)"/>
+  <path d="M35 65 Q35 40 50 35 Q65 40 65 65 Q60 75 50 78 Q40 75 35 65 Z" fill="#fff" opacity="0.9"/>
+  <circle cx="42" cy="50" r="3" fill="#22c55e"/>
+  <circle cx="58" cy="50" r="3" fill="#22c55e"/>
+  <circle cx="50" cy="58" r="3" fill="#22c55e"/>
+  <circle cx="45" cy="42" r="2" fill="#22c55e"/>
+  <circle cx="55" cy="42" r="2" fill="#22c55e"/>
+</svg>
+

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palm Recognition</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .camera-section,
+        .results-section {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .match-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .match-found {
+            background-color: #dff0d8;
+            color: #3c763d;
+        }
+
+        .no-match {
+            background-color: #f2dede;
+            color: #a94442;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 4px;
+        }
+
+        .match-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Palm Recognition System</h1>
+
+    <div class="container">
+        <div class="camera-section">
+            <h2>Camera Capture</h2>
+            <video id="video" width="100%" autoplay></video>
+            <button id="capture">Capture and Recognize</button>
+            <div id="capturedImage"></div>
+        </div>
+
+        <div class="results-section">
+            <h2>Recognition Results</h2>
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        let video = document.getElementById('video');
+        let captureButton = document.getElementById('capture');
+        let resultsDiv = document.getElementById('results');
+        let capturedImageDiv = document.getElementById('capturedImage');
+
+        // Access webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                console.error("Error accessing webcam:", err);
+                alert("Error accessing webcam. Please make sure you have granted camera permissions.");
+            });
+
+        captureButton.addEventListener('click', () => {
+            // Show loading state
+            resultsDiv.innerHTML = '<p>Processing...</p>';
+
+            fetch('http://localhost:8000/capture_and_recognize', {
+                method: 'POST'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        resultsDiv.innerHTML = `<div class="match-result no-match">Error: ${data.error}</div>`;
+                        return;
+                    }
+
+                    // Display captured image
+                    capturedImageDiv.innerHTML = `
+                    <h3>Captured Image:</h3>
+                    <img src="data:image/jpeg;base64,${data.captured_image}" alt="Captured palm">
+                `;
+
+                    // Display results
+                    let resultsHTML = `
+                    <div class="match-result ${data.match_found ? 'match-found' : 'no-match'}">
+                        ${data.match_found ? 'Match Found!' : 'No Match Found'}
+                    </div>
+                `;
+
+                    if (data.matches && data.matches.length > 0) {
+                        resultsHTML += '<h3>Best Matches:</h3>';
+                        data.matches.forEach(match => {
+                            resultsHTML += `
+                            <div class="match-item">
+                                <p>Image: ${match.image_name}</p>
+                                <p>Score: ${(match.score * 100).toFixed(2)}%</p>
+                            </div>
+                        `;
+                        });
+                    }
+
+                    resultsDiv.innerHTML = resultsHTML;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    resultsDiv.innerHTML = `<div class="match-result no-match">Error: Could not process request</div>`;
+                });
+        });
+    </script>
+</body>
+
+</html>

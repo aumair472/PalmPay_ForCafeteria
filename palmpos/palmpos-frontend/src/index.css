@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --palm-primary: #22c55e;
+  --palm-dark: #16a34a;
+  --midnight-900: #0f172a;
+  --midnight-800: #1e293b;
+  --midnight-700: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  min-height: 100vh;
+  color: #f1f5f9;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Palm scan animation */
+@keyframes palmScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.palm-scan-line {
+  animation: palmScan 2s ease-in-out infinite;
+}
+
+/* Glow pulse animation */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Staggered fade in for lists */
+.stagger-fade-in > * {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.stagger-fade-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-fade-in > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-fade-in > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-fade-in > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-fade-in > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-fade-in > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-fade-in > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-fade-in > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Shine effect */
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shine-effect {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Ant Design overrides */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+  border: none !important;
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%) !important;
+}
+
+.ant-modal-content {
+  background: #1e293b !important;
+  border: 1px solid #475569 !important;
+}
+
+.ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid #475569 !important;
+}
+
+.ant-modal-title {
+  color: #f1f5f9 !important;
+}
+
+.ant-modal-close-x {
+  color: #94a3b8 !important;
+}
+
+.ant-input,
+.ant-input-password .ant-input {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+.ant-input-affix-wrapper {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+.ant-input-affix-wrapper:hover,
+.ant-input:hover {
+  border-color: #334155 !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2) !important;
+}
+
+.ant-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.ant-input-password-icon {
+  color: #94a3b8 !important;
+}
+
+.ant-input-password-icon:hover {
+  color: #e2e8f0 !important;
+}
+
+/* Number pad styling */
+.numpad-btn {
+  @apply w-16 h-16 text-2xl font-semibold rounded-xl transition-all duration-200;
+  @apply bg-midnight-700 text-slate-100 border border-midnight-600;
+  @apply hover:bg-midnight-600 hover:border-palm-500 hover:shadow-glow;
+  @apply active:scale-95 active:bg-palm-600;
+}
+
+/* Category tab styling */
+.category-tab {
+  @apply px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer;
+  @apply bg-midnight-700/50 text-slate-400 border border-transparent;
+  @apply hover:bg-midnight-600 hover:text-slate-200;
+}
+
+.category-tab.active {
+  @apply bg-palm-600/20 text-palm-400 border-palm-500/50;
+}
+
+/* Food item card */
+.food-card {
+  @apply p-4 rounded-xl transition-all duration-200 cursor-pointer;
+  @apply bg-midnight-700/60 border border-midnight-600;
+  @apply hover:bg-midnight-600 hover:border-palm-500/50 hover:shadow-lg;
+}
+
+/* Cart item styling */
+.cart-item {
+  @apply flex items-center justify-between p-3 rounded-lg;
+  @apply bg-midnight-700/40 border border-midnight-600;
+}
+
